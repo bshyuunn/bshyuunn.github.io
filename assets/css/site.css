@@ -158,6 +158,7 @@ section h2 {
 
 /* disclosed bugs folds */
 .fold { border-top: 1px solid var(--line); }
+section h2 + .fold { border-top: 0; }
 .fold summary {
   min-height: 44px; display: flex; align-items: center; gap: 12px; padding: 8px 0;
   cursor: pointer; list-style: none;
