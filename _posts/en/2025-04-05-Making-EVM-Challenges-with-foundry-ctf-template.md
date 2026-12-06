@@ -35,7 +35,7 @@ The whole setup runs on **Docker**. Players connect via `nc`, spawn their own 
 - 1 - launch new instance
 - 2 - kill instance
 - 3 - get flag (if isSolved() is true)
-![image](/assets/img/posts/foundry-ctf-template/01.png)
+![image](/assets/img/posts/foundry-ctf-template/01.webp){: width="1364" height="966" decoding="async" fetchpriority="high" }
 
 <br>
 

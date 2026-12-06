@@ -10,7 +10,7 @@ short: "Hacking Claude Code"
 
 Hi! I’ve been researching vulnerabilities in Claude Code, and one of my reports was accepted and earned a bounty.
 
-![Anthropic bug bounty report summary](/assets/img/posts/claude-code-security-research/00.png)
+![Anthropic bug bounty report summary](/assets/img/posts/claude-code-security-research/00.webp){: width="1448" height="218" decoding="async" fetchpriority="high" }
 
 What makes this interesting is that I used Claude Code itself for most of the work that led to the finding.
 
@@ -30,7 +30,7 @@ I recently came across [Calif’s research](https://calif.io/research/samsung-tv
 
 The harness was relatively simple. The researchers already had a shell with code execution inside the TV’s browser process. They gave Codex the `KantS2` source code corresponding to the TV’s firmware, a controller host that could build ARM binaries and deliver them to the TV, and a way to interact with the live shell on the device.
 
-![Codex and Samsung TV research setup](/assets/img/posts/claude-code-security-research/01.png)
+![Codex and Samsung TV research setup](/assets/img/posts/claude-code-security-research/01.webp){: width="1600" height="940" decoding="async" loading="lazy" }
 
 Codex connected to the controller host over SSH and used `tmux send-keys` to send commands to the existing TV shell. It read the resulting logs, wrote test programs, built them on the controller, and ran them on the TV. It repeated that cycle as the investigation progressed.
 
@@ -70,7 +70,7 @@ Claude Code has many CLI options, permission settings, project configuration fil
 
 Here is the overall design:
 
-![Claude Code research harness architecture](/assets/img/posts/claude-code-security-research/02.png)
+![Claude Code research harness architecture](/assets/img/posts/claude-code-security-research/02.webp){: width="1600" height="706" decoding="async" loading="lazy" }
 
 I separated the Claude Code instance doing the research from the Claude Code instance being tested.
 
@@ -157,7 +157,7 @@ Each case has its own workspace and settings directory. A case can also run mult
 
 Here is the research agent using `clab` to launch and control another Claude Code session:
 
-![clab session running an experiment](/assets/img/posts/claude-code-security-research/03.png)
+![clab session running an experiment](/assets/img/posts/claude-code-security-research/03.webp){: width="1600" height="846" decoding="async" loading="lazy" }
 
 I also wrote an Agent Skill so the research agent would use `clab` correctly.
 
@@ -259,7 +259,7 @@ One example involved a project’s `SessionStart` Hook running immediately after
 
 My concern was that the trust prompt did not separately warn about the Hook, so users could trust a folder without knowing what command would run. Anthropic responded that trusting the folder also meant trusting its project settings and Hooks.
 
-![Anthropic response to an earlier report](/assets/img/posts/claude-code-security-research/04.png)
+![Anthropic response to an earlier report](/assets/img/posts/claude-code-security-research/04.webp){: width="1600" height="387" decoding="async" loading="lazy" }
 
 The *TrustFall* research covered by SK Shieldus raised a similar issue: a project’s MCP server could start automatically after the user approved folder trust. Anthropic also considered the behavior in that case to be intentional.
 
@@ -328,15 +328,15 @@ I used `clab` to run Claude Code `2.1.172` on Linux, varying whether the sandbox
 
 The following screenshot shows `claude -p` refusing to start when the sandbox dependencies were unavailable.
 
-![Claude Code refusing to run without sandbox dependencies](/assets/img/posts/claude-code-security-research/05.png)
+![Claude Code refusing to run without sandbox dependencies](/assets/img/posts/claude-code-security-research/05.webp){: width="1496" height="938" decoding="async" loading="lazy" }
 
 Under the same conditions, `claude mcp serve` ran the Bash command and created the marker file.
 
-![MCP server running Bash without sandbox dependencies](/assets/img/posts/claude-code-security-research/06.png)
+![MCP server running Bash without sandbox dependencies](/assets/img/posts/claude-code-security-research/06.webp){: width="1496" height="938" decoding="async" loading="lazy" }
 
 Once the sandbox dependencies were available, the Bash command sent to the MCP server failed with a `Read-only file system` error, and the marker file was not created.
 
-![MCP server rejecting Bash with sandbox dependencies present](/assets/img/posts/claude-code-security-research/07.png)
+![MCP server rejecting Bash with sandbox dependencies present](/assets/img/posts/claude-code-security-research/07.webp){: width="1496" height="938" decoding="async" loading="lazy" }
 
 ### 4.2. Root Cause Analysis
 
@@ -391,7 +391,7 @@ These functions determine whether the sandbox is available. They do not decide w
 
 I reported the issue to Anthropic on June 11, 2026. It was accepted as High severity, and I received a $3,500 bounty. The vulnerability was subsequently fixed in `2.1.196`.
 
-![Anthropic confirmation of the accepted report and bounty](/assets/img/posts/claude-code-security-research/08.png)
+![Anthropic confirmation of the accepted report and bounty](/assets/img/posts/claude-code-security-research/08.webp){: width="1600" height="460" decoding="async" loading="lazy" }
 
 This research reminded me how much it matters to give an agent a harness that lets it run the actual target, change the conditions, and inspect the results. Once `clab` made those steps possible, Claude Code could investigate the code, form hypotheses, and carry out experiments on its own.
 

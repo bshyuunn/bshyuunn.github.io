@@ -127,7 +127,7 @@ console.log(n);
 ```
 
 When visualized, it looks like this:
-<img width="1300" alt="image" src="/assets/img/posts/seccon-ctf-13-trillion-ether/01.png" />
+<img width="1600" height="442" decoding="async" fetchpriority="high" alt="image" src="/assets/img/posts/seccon-ctf-13-trillion-ether/01.webp" />
 
 So, I was able to overwrite the balance value with the owner address. To exploit this, I first created a `wallet` at index 1, where I was the owner, and then created another `wallet` at position `(maxUint / 3) + 1`, which allowed me to execute the attack.
 

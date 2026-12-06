@@ -10,7 +10,7 @@ short: "Hacking Claude Code"
 
 안녕하세요! 최근 Claude Code를 대상으로 취약점 분석을 진행하고 있으며, 그 과정에서 취약점 하나를 인정받아 바운티를 받았습니다.
 
-![Anthropic 버그 바운티 보고서 요약](/assets/img/posts/claude-code-security-research/00.png)
+![Anthropic 버그 바운티 보고서 요약](/assets/img/posts/claude-code-security-research/00.webp){: width="1448" height="218" decoding="async" fetchpriority="high" }
 
 재밌는 점은 취약점을 찾는 과정의 대부분을 Claude Code 자체를 이용하여 진행했습니다.
 
@@ -34,7 +34,7 @@ Calif에서는 Codex가 Samsung TV의 취약점을 직접 탐색하고 검증할
 
 먼저 연구에서는 Samsung TV의 브라우저에서 코드 실행이 가능한 셸을 확보한 상태였습니다. 여기에 TV의 펌웨어와 대응되는 `KantS2` 소스 코드, ARM 바이너리를 빌드하고 TV에 전달할 수 있는 Controller Host, 그리고 실제 TV의 셸을 조작할 수 있는 환경을 제공했습니다.
 
-![Codex와 삼성 TV 연구 환경 구성도](/assets/img/posts/claude-code-security-research/01.png)
+![Codex와 삼성 TV 연구 환경 구성도](/assets/img/posts/claude-code-security-research/01.webp){: width="1600" height="940" decoding="async" loading="lazy" }
 
 Codex는 Controller Host에 SSH로 접속하고, `tmux send-keys`를 이용해 이미 연결되어 있는 TV 셸에 명령을 전달했습니다. 그리고 실행 결과를 로그로 확인하면서 필요한 테스트 코드를 작성하고, Controller에서 빌드한 뒤 TV에서 실행하는 과정을 반복했습니다.
 
@@ -74,7 +74,7 @@ Claude Code에는 다양한 CLI 옵션과 권한 설정, 프로젝트 설정 파
 
 전체 하네스 구조는 다음과 같습니다.
 
-![Claude Code 연구 하네스 구성도](/assets/img/posts/claude-code-security-research/02.png)
+![Claude Code 연구 하네스 구성도](/assets/img/posts/claude-code-security-research/02.webp){: width="1600" height="706" decoding="async" loading="lazy" }
 
 먼저 연구를 수행하는 Claude Code와 테스트 대상 Claude Code의 실행 환경을 분리했습니다.
 
@@ -161,7 +161,7 @@ Run 'clab COMMAND --help' for command-specific help.
 
 실제로 연구 에이전트가 `clab`을 이용해 다른 Claude Code 세션을 실행하고 조작하는 모습은 다음과 같습니다.
 
-![clab 세션의 실험 실행 화면](/assets/img/posts/claude-code-security-research/03.png)
+![clab 세션의 실험 실행 화면](/assets/img/posts/claude-code-security-research/03.webp){: width="1600" height="846" decoding="async" loading="lazy" }
 
 추가로 에이전트가 `clab`을 올바르게 사용할 수 있도록 Agent Skill도 작성했습니다.
 
@@ -264,7 +264,7 @@ Continue investigating until a valid finding is confirmed. If an approach fails,
 
 저는 Hook에 대한 별도 경고가 없어 사용자가 어떤 명령이 실행될지 모른 채 폴더를 신뢰할 수 있다는 점을 문제로 봤습니다. 하지만 Anthropic은 폴더 신뢰 승인에 프로젝트 설정과 Hook 실행에 대한 신뢰도 포함된다고 답변했습니다.
 
-![이전 제보에 대한 Anthropic의 답변](/assets/img/posts/claude-code-security-research/04.png)
+![이전 제보에 대한 Anthropic의 답변](/assets/img/posts/claude-code-security-research/04.webp){: width="1600" height="387" decoding="async" loading="lazy" }
 
 SK쉴더스가 소개한 [*TrustFall* 연구](https://www.skshieldus.com/security-insights/trends/trustfall-ai-coding-cli-mcp-rce?utm_source=chatgpt.com)에서도 폴더 신뢰 승인 뒤 프로젝트의 MCP 서버가 자동 실행되는 유사한 문제를 다뤘습니다. TrustFall 사례 역시 Anthropic은 의도된 동작으로 판단했습니다.
 
@@ -333,15 +333,15 @@ Claude Code에서는 다음과 같이 설정하면 샌드박스를 활성화하�
 
 아래는 샌드박스 의존성이 없을 때 `claude -p`가 시작을 거부한 실제 실행 화면입니다.
 
-![샌드박스 의존성이 없어 Claude Code가 실행을 거부하는 화면](/assets/img/posts/claude-code-security-research/05.png)
+![샌드박스 의존성이 없어 Claude Code가 실행을 거부하는 화면](/assets/img/posts/claude-code-security-research/05.webp){: width="1496" height="938" decoding="async" loading="lazy" }
 
 같은 조건에서 `claude mcp serve`는 Bash 명령을 실행했고, 마커 파일이 생성되었습니다.
 
-![샌드박스 의존성이 없을 때 MCP 서버에서 Bash가 실행된 화면](/assets/img/posts/claude-code-security-research/06.png)
+![샌드박스 의존성이 없을 때 MCP 서버에서 Bash가 실행된 화면](/assets/img/posts/claude-code-security-research/06.webp){: width="1496" height="938" decoding="async" loading="lazy" }
 
 샌드박스 의존성을 제공하자 MCP 서버의 Bash 명령은 `Read-only file system` 오류로 차단됐고, 마커 파일도 생성되지 않았습니다.
 
-![샌드박스 의존성이 있을 때 MCP 서버가 Bash 실행을 거부한 화면](/assets/img/posts/claude-code-security-research/07.png)
+![샌드박스 의존성이 있을 때 MCP 서버가 Bash 실행을 거부한 화면](/assets/img/posts/claude-code-security-research/07.webp){: width="1496" height="938" decoding="async" loading="lazy" }
 
 ### 4.2. Root Cause Analysis
 
@@ -396,7 +396,7 @@ if (!SandboxManager.isSandboxingEnabled()) {
 
 해당 문제는 2026년 6월 11일 Anthropic에 제보했고, High 심각도로 인정받아 $3,500의 바운티를 받았습니다. 이후 취약점은 `2.1.196`에서 수정되었습니다.
 
-![Anthropic의 취약점 인정 및 바운티 지급 확인](/assets/img/posts/claude-code-security-research/08.png)
+![Anthropic의 취약점 인정 및 바운티 지급 확인](/assets/img/posts/claude-code-security-research/08.webp){: width="1600" height="460" decoding="async" loading="lazy" }
 
 이번 연구를 통해 에이전트가 실제 대상을 실행하고, 조건을 바꾸고, 결과를 확인할 수 있는 하네스가 얼마나 중요한지 다시 느꼈습니다. `clab`을 마련하자 Claude Code는 스스로 코드를 조사하고 가설을 세워 실험을 이어갔습니다.
 
