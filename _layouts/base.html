@@ -42,7 +42,7 @@
 <body>
   {%- assign nav = page.nav | default: 'blog' -%}
   <div class="top">
-    <a class="brand" href="{{ '/' | relative_url }}">bshyuunn</a>
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <nav aria-label="Main">
       <a href="{{ '/' | relative_url }}"{% if nav == 'about' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ '/blog/' | relative_url }}"{% if nav == 'blog' %} aria-current="page"{% endif %}>Blog</a>
