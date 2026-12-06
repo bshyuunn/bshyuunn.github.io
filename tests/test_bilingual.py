@@ -68,6 +68,14 @@ class BilingualBuildTest(unittest.TestCase):
         self.assertTrue(any(RESEARCH_SLUG in row.get("href", "") for row in self.page("blog").select(".post-row")))
         self.assertIn(RESEARCH_SLUG, (output / "feed.xml").read_text())
 
+    def test_feed_contains_only_english_posts(self):
+        feed = ElementTree.parse(pathlib.Path(self.output.name) / "feed.xml")
+        entries = feed.findall("{http://www.w3.org/2005/Atom}entry")
+        self.assertTrue(entries)
+        self.assertTrue(all(entry.get("{http://www.w3.org/XML/1998/namespace}lang") == "en" for entry in entries))
+        links = [entry.find("{http://www.w3.org/2005/Atom}link").get("href") for entry in entries]
+        self.assertEqual(sum(RESEARCH_SLUG in link for link in links), 1)
+
     def test_blog_index_has_no_language_switch(self):
         page = self.page("blog")
         self.assertEqual(page.select_one(".page-head h1").get_text(strip=True), "Blog")
