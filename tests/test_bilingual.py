@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+SITE_ORIGIN = "https://hyuunn.com"
 SLUG = "ODOS-Protocol-Exploit-Analysis"
 RESEARCH_SLUG = "Hacking-Claude-Code-with-Claude-Code"
 
@@ -86,13 +87,14 @@ class BilingualBuildTest(unittest.TestCase):
         output = pathlib.Path(self.output.name)
         root = ElementTree.fromstring((output / "sitemap.xml").read_text())
         urls = {node.text for node in root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-        self.assertIn("https://bshyuunn.github.io/", urls)
-        self.assertIn("https://bshyuunn.github.io/blog/", urls)
-        self.assertIn(f"https://bshyuunn.github.io/blog/{RESEARCH_SLUG}/", urls)
-        self.assertIn(f"https://bshyuunn.github.io/ko/blog/{RESEARCH_SLUG}/", urls)
+        self.assertIn(f"{SITE_ORIGIN}/", urls)
+        self.assertIn(f"{SITE_ORIGIN}/blog/", urls)
+        self.assertIn(f"{SITE_ORIGIN}/blog/{RESEARCH_SLUG}/", urls)
+        self.assertIn(f"{SITE_ORIGIN}/ko/blog/{RESEARCH_SLUG}/", urls)
+        self.assertTrue(all(url.startswith(f"{SITE_ORIGIN}/") for url in urls))
         self.assertFalse(any("hacking-with-artificial-intelligence" in url for url in urls))
         self.assertFalse(any("404" in url or "/about/" in url for url in urls))
-        self.assertIn("Sitemap: https://bshyuunn.github.io/sitemap.xml", (output / "robots.txt").read_text())
+        self.assertIn(f"Sitemap: {SITE_ORIGIN}/sitemap.xml", (output / "robots.txt").read_text())
         blog = self.page("blog")
         self.assertIn("Security research", blog.select_one('meta[name="description"]')["content"])
 
