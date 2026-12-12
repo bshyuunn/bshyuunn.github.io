@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bshyuunn.github.io/sitemap.xml
+Sitemap: https://hyuunn.com/sitemap.xml
