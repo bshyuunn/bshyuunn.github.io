@@ -3,7 +3,7 @@
 # §1 Experience / §2 Education — title, date, one subtitle line, optional bullets.
 work:
   - title: Undergraduate Research Intern
-    sub: KAIST Hacking Lab — iOS security and AI-assisted offensive security
+    sub: '<a class="dl" href="https://hacking.kaist.ac.kr/">KAIST Hacking Lab</a> — iOS security and AI-assisted offensive security'
     date: 2026.12 —
     bullets: []
   - title: Smart Contract Auditor
