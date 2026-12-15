@@ -2,6 +2,10 @@
 
 # §1 Experience / §2 Education — title, date, one subtitle line, optional bullets.
 work:
+  - title: Undergraduate Research Intern
+    sub: KAIST Hacking Lab — iOS security and AI-assisted offensive security
+    date: 2026.12 —
+    bullets: []
   - title: Smart Contract Auditor
     sub: Hashlock, Remote — EVM smart contract audits across Solidity and Vyper
     date: 2025.08 — 2026.04
