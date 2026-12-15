@@ -24,7 +24,7 @@ layout: base
   <h2><span class="sec">§1</span>Experience</h2>
   {%- for w in cv.work %}
   <div class="entry">
-    <div class="entry-top"><span class="entry-title">{{ w.title }}</span><span class="date">{{ w.date }}</span></div>
+    <div class="entry-top"><span class="entry-title">{% if w.url %}<a class="dl" href="{{ w.url }}">{{ w.title }}</a>{% else %}{{ w.title }}{% endif %}</span><span class="date">{{ w.date }}</span></div>
     <span class="muted">{{ w.sub }}</span>
     {%- for b in w.bullets %}<span class="bullet"><span aria-hidden="true">—</span><span>{{ b }}</span></span>{% endfor %}
   </div>
