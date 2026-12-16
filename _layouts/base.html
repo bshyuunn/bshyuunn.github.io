@@ -8,10 +8,29 @@
   <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
   {%- if page.url == '/' -%}
-  <title>{{ site.title }}</title>
+  <title>{{ site.title | escape }} | Security Researcher</title>
+  <meta name="google-site-verification" content="iMF-nhdxkKOw568lLTAwkmbMQIEQfKa3BaR49cf-rw8">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": {{ '/' | absolute_url | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "@id": {{ '/' | absolute_url | append: '#person' | jsonify }},
+      "name": {{ site.author.name | jsonify }},
+      "alternateName": ["bshyuunn", "hyuunn"],
+      "url": {{ '/' | absolute_url | jsonify }},
+      "sameAs": ["https://github.com/bshyuunn", "https://x.com/bshyuunn"]
+    }
+  }
+  </script>
   {%- seo title=false -%}
   {%- else -%}
   {%- seo -%}
+  {%- endif -%}
+  {%- if page.sitemap == false %}
+  <meta name="robots" content="noindex">
   {%- endif -%}
   {%- if page.layout == 'post' -%}
     {%- include twin.html post=page -%}

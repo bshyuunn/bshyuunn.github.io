@@ -1,3 +1,4 @@
+import json
 import pathlib
 import shutil
 import subprocess
@@ -97,6 +98,18 @@ class BilingualBuildTest(unittest.TestCase):
         self.assertIn(f"Sitemap: {SITE_ORIGIN}/sitemap.xml", (output / "robots.txt").read_text())
         blog = self.page("blog")
         self.assertIn("Security research", blog.select_one('meta[name="description"]')["content"])
+
+    def test_homepage_search_metadata(self):
+        page = self.page("")
+        self.assertEqual(page.title.get_text(strip=True), "Songhyun Bae | Security Researcher")
+        self.assertTrue(page.select_one('meta[name="google-site-verification"]')["content"])
+        self.assertEqual(page.select_one('link[rel="canonical"]')["href"], f"{SITE_ORIGIN}/")
+        self.assertIn("iOS security", page.select_one('meta[name="description"]')["content"])
+        schemas = [json.loads(script.string) for script in page.select('script[type="application/ld+json"]')]
+        profile = next(schema for schema in schemas if schema.get("@type") == "ProfilePage")
+        self.assertEqual(profile["mainEntity"]["name"], "Songhyun Bae")
+        self.assertIn("bshyuunn", profile["mainEntity"]["alternateName"])
+        self.assertIn("hyuunn", profile["mainEntity"]["alternateName"])
 
     def test_post_script_url_changes_with_build(self):
         page = self.page(f"blog/{SLUG}")
