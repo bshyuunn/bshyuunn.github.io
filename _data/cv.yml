@@ -4,7 +4,7 @@
 work:
   - title: KAIST Hacking Lab
     url: https://hacking.kaist.ac.kr/
-    sub: Undergraduate Research Intern — iOS security and AI-assisted offensive security
+    sub: Undergraduate Research Intern — iOS security and LLM agents for zero-day vulnerability discovery
     date: 2026.12 —
     bullets: []
   - title: HashLock
