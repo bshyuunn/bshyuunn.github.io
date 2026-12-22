@@ -15,6 +15,23 @@ Keep the `##` and `###` heading order the same in translations so the language s
 
 ## Post style
 
+### Mermaid diagrams
+
+Use a fenced `mermaid` block in any post; no front matter flag is needed:
+
+````markdown
+```mermaid
+flowchart LR
+  A[Write a post] --> B[Publish] --> C[Read the diagram]
+```
+````
+
+Diagrams render automatically in the site's dark theme. Mermaid 11.12.2 loads
+from jsDelivr only when a post contains a Mermaid block. If loading or rendering
+fails, the original code remains visible.
+
+### Writing conventions
+
 Use one primary `categories` value per post:
 
 - `Exploit Analysis` for real-world incidents and attack paths.

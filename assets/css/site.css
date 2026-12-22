@@ -256,6 +256,8 @@ section h2 + .fold { border-top: 0; }
 .prose pre code { font-size: inherit; background: none; padding: 0; }
 .prose .highlighter-rouge pre, .prose .highlight { margin: 0; }
 .prose .highlighter-rouge .highlight { background: none; }
+.prose .mermaid { margin: 0 0 20px; padding: 18px 20px; overflow-x: auto; text-align: center; background: var(--code-bg); border: 1px solid var(--line); }
+.prose .mermaid svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 
 /* syntax: monochrome with a blue accent */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp, .highlight .ch, .highlight .cpf { color: #6B727C; font-style: italic; }
