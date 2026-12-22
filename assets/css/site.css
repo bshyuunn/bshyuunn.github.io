@@ -1,5 +1,6 @@
 /* bshyuunn — dark, black & white, one blue accent, no rounded corners. */
 :root {
+  --page-zoom: 0.88;
   --bg: #0E1013;
   --fg: #E7E9EC;
   --soft: #B9BEC6;
@@ -8,6 +9,8 @@
   --faint: #5A616B;
   --line: #20242A;
   --code-bg: #15181D;
+  --diagram-node: #192333;
+  --diagram-border: #405D80;
   --accent: #5B9BFF;
   --accent-55: rgba(91, 155, 255, 0.55);
   --accent-10: rgba(91, 155, 255, 0.10);
@@ -57,8 +60,8 @@ html { background: var(--bg); }
 }
 body {
   margin: 0;
-  zoom: 0.88;
-  min-height: calc(100vh / 0.88);
+  zoom: var(--page-zoom);
+  min-height: calc(100vh / var(--page-zoom));
   padding: 0 24px;
   background: var(--bg);
   color: var(--fg);
@@ -239,8 +242,10 @@ section h2 + .fold { border-top: 0; }
 .prose pre code { font-size: inherit; background: none; padding: 0; }
 .prose .highlighter-rouge pre, .prose .highlight { margin: 0; }
 .prose .highlighter-rouge .highlight { background: none; }
-.prose .mermaid { margin: 0 0 20px; padding: 18px 20px; overflow-x: auto; text-align: center; background: var(--code-bg); border: 1px solid var(--line); }
+/* Mermaid measures HTML labels in screen pixels; cancel page zoom to avoid clipping. */
+.prose .mermaid { zoom: calc(1 / var(--page-zoom)); margin: 28px 0; padding: 28px 24px; overflow-x: auto; text-align: center; line-height: 1.5; background: var(--code-bg); border: 1px solid var(--line); border-top: 2px solid var(--diagram-border); }
 .prose .mermaid svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.prose .mermaid p { margin: 0; }
 
 /* syntax: monochrome with a blue accent */
 .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp, .highlight .ch, .highlight .cpf { color: #6B727C; font-style: italic; }
@@ -262,7 +267,7 @@ section h2 + .fold { border-top: 0; }
 
 /* ── small screens ─────────────────────── */
 @media (max-width: 640px) {
-  body { zoom: 1; min-height: 100vh; padding: 0 16px; font-size: 16px; }
+  body { --page-zoom: 1; min-height: 100vh; padding: 0 16px; font-size: 16px; }
   .stack { gap: 48px; padding: 48px 0 48px; }
   .blog { padding: 56px 0 56px; }
   .name h1 { font-size: 38px; }
@@ -270,6 +275,7 @@ section h2 + .fold { border-top: 0; }
   .post-head h1 { font-size: 30px; }
   .post-head .meta-row { flex-direction: column; align-items: flex-start; gap: 8px; }
   .prose { font-size: 17px; }
+  .prose .mermaid { margin: 24px 0; padding: 20px 12px; }
   .bug-id { flex-basis: 100%; }
   .post-row { flex-direction: column; gap: 8px; }
   .pr-date { flex: none; } /* column flex: 92px basis would become height */
