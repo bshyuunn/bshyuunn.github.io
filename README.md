@@ -33,6 +33,8 @@ fails, the original code remains visible.
 
 ### Writing conventions
 
+Use `objc` for Objective-C code fences so GitHub Pages can apply syntax highlighting.
+
 Use one primary `categories` value per post:
 
 - `Exploit Analysis` for real-world incidents and attack paths.

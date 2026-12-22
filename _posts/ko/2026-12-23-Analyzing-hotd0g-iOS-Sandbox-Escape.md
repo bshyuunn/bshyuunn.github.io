@@ -115,7 +115,7 @@ XPC 연결이 수락되면 `resolveBookmarkData:completion:`을 포함한 XPC �
 
 이제 실제 취약점이 발생하는 `resolveBookmarkData:completion:` 메서드를 살펴보겠습니다. 다음은 IDA의 디컴파일 결과를 바탕으로 핵심 동작을 설명하기 위해 단순화한 Objective-C 형태의 의사코드입니다. 
 
-```objective-c
+```objc
 - (void)resolveBookmarkData:(NSData *)bookmarkData
                  completion:(void (^)(FPSandboxingURLWrapper *wrapper,
                                       NSData *refreshedBookmark,
@@ -165,7 +165,7 @@ Bookmark 데이터는 `URLByResolvingBookmarkData:options:relativeToURL:bookmark
 
 URL 복원에 성공하는 것과 실제 파일 접근 권한을 획득하는 것은 별개입니다. 
 
-```objective-c
+```objc
 NSURL *url = [NSURL URLByResolvingBookmarkData:bookmarkData
                                        options:0
                                  relativeToURL:nil
@@ -175,7 +175,7 @@ NSURL *url = [NSURL URLByResolvingBookmarkData:bookmarkData
 
 이후 `startAccessingSecurityScopedResource`를 호출하여 URL에 연결된 Security Scope를 사용하고자 합니다. 이 메서드는 접근 권한 활성화에 성공하면 `true`, 실패하면 `false`를 반환합니다.
 
-```objective-c
+```objc
 BOOL didStart = [url startAccessingSecurityScopedResource];
 ```
 
@@ -185,7 +185,7 @@ BOOL didStart = [url startAccessingSecurityScopedResource];
 
 파일 접근이 조정되면 Accessor Block에 전달된 URL을 대상으로 `wf_fileIsWritable`을 호출하여 쓰기 가능 여부를 확인하고, 이를 바탕으로 `FPSandboxingURLWrapper` 객체를 생성합니다.
 
-```objective-c
+```objc
 NSFileCoordinator *coordinator = [NSFileCoordinator new];
 
 [coordinator coordinateReadingItemAtURL:url options:0 error:&error
@@ -237,7 +237,7 @@ iOS에서는 Sandbox에 의해 접근이 제한된 리소스에 대해서도 San
 
 이를 확인하기 위해 일반 앱에서 `/Library/Caches/com.apple.Pasteboard/` 경로의 북마크를 siriactionsd에 전달하고, 반환된 토큰을 소비하기 전후의 접근 결과를 비교하는 간단한 PoC를 작성했습니다. 핵심 코드는 다음과 같습니다.
 
-```objective-c
+```objc
 NSString *path = @"/private/var/mobile/Library/Caches/com.apple.Pasteboard";
 
 // 1. 요청 전: 일반 앱에서는 열 수 없는지 확인
@@ -287,8 +287,8 @@ NSLog(@"before=%d, token=%lu bytes, handle=%lld, after=%d",
 아래는 실제 비탈옥 기기인 iPhone 15(iOS 27.2.1)에서 PoC를 실행한 모습입니다. 기존에는 Sandbox에 의해 접근이 제한되었던 경로를 Sandbox Extension을 전달받은 이후에는 열 수 있는 것을 확인할 수 있습니다.
 
 <figure class="image-pair" aria-label="일반 Bookmark PoC 실행 결과 비교">
-  <img src="{{ '/assets/img/posts/hotd0g/08.webp' | relative_url }}" alt="일반 Bookmark PoC 실행 후 파일 접근에 성공한 화면" width="1179" height="2556" decoding="async" loading="lazy">
   <img src="{{ '/assets/img/posts/hotd0g/09.webp' | relative_url }}" alt="일반 Bookmark PoC 실행 전 파일 접근이 차단된 화면" width="1179" height="2556" decoding="async" loading="lazy">
+  <img src="{{ '/assets/img/posts/hotd0g/08.webp' | relative_url }}" alt="일반 Bookmark PoC 실행 후 파일 접근에 성공한 화면" width="1179" height="2556" decoding="async" loading="lazy">
 </figure>
 
 ### 3.2. Extending the Impact
@@ -326,7 +326,7 @@ FileProvider 확장 프로그램은 독립적인 프로세스로 실행되며, �
 
 수신 측은 래퍼를 역직렬화하면서 `assembleURL:sandbox:physicalURL:physicalSandbox:`를 호출합니다. 다음은 전달받은 scope를 URL에 연결하는 부분만 추린 의사코드입니다.
 
-```objective-c
+```objc
 + (NSURL *)assembleURL:(NSURL *)url
                sandbox:(NSData *)sandbox
            physicalURL:(NSURL *)physicalURL
@@ -349,7 +349,7 @@ FileProvider 확장 프로그램은 독립적인 프로세스로 실행되며, �
 
 이제 다시 처음에 살펴봤던 `resolveBookmarkData:completion:` 메서드로 돌아가 보겠습니다.
 
-```objective-c
+```objc
 BOOL didStart = [url startAccessingSecurityScopedResource];
 ```
 
@@ -368,7 +368,7 @@ fp:/<base64 HMAC>/com.apple.CloudDocs.iCloudDriveFileProvider/<domain UUID>/__fp
 
 그런데 `fileproviderd`의 식별자 처리 로직을 살펴보면 호출자의 Entitlement에 따라 검증 방식이 달라지는 것을 확인할 수 있습니다. 다음은 IDA의 디컴파일 결과에서 핵심 로직만 추려 정리한 의사코드입니다.
 
-```objective-c
+```objc
 BOOL canFetchURL =
     [xpcConnection hasEntitlement:@"com.apple.fileprovider.fetch-url"];
 
@@ -395,7 +395,7 @@ if (canFetchURL) {
 
 이를 확인하기 위해 PhotosFileProvider를 이용하는 경우와 일반 Bookmark를 이용하는 경우의 파일 접근 결과를 비교하는 간단한 PoC를 작성했습니다. 코드의 핵심 부분은 다음과 같습니다.
 
-```objective-c
+```objc
 NSString *path = @"/private/var/mobile/Media";
 
 // 1. 일반 Bookmark: 접근 권한이 생기는지 확인
@@ -439,8 +439,8 @@ NSLog(@"regular=%d (%@), photos=%d (%@, %@ B)",
 아래는 실제 비탈옥 기기인 iPhone 15(iOS 27.2.1)에서 PoC를 실행한 모습입니다. 일반 Bookmark로는 접근할 수 없었던 디렉터리를 FileProvider를 거친 이후에는 열 수 있는 것을 확인할 수 있습니다.
 
 <figure class="image-pair" aria-label="PhotosFileProvider PoC 실행 결과 비교">
-  <img src="{{ '/assets/img/posts/hotd0g/11.webp' | relative_url }}" alt="PhotosFileProvider PoC 실행 후 파일 접근에 성공한 화면" width="1179" height="2556" decoding="async" loading="lazy">
   <img src="{{ '/assets/img/posts/hotd0g/10.webp' | relative_url }}" alt="PhotosFileProvider PoC 실행 전 파일 접근이 차단된 화면" width="1179" height="2556" decoding="async" loading="lazy">
+  <img src="{{ '/assets/img/posts/hotd0g/11.webp' | relative_url }}" alt="PhotosFileProvider PoC 실행 후 파일 접근에 성공한 화면" width="1179" height="2556" decoding="async" loading="lazy">
 </figure>
 
 공개된 hotd0g의 README에서는 `LocalStorage`를 통한 영향 범위 확대 사례도 소개하고 있습니다. 이번 글에서는 해당 방식의 재현은 다루지 않습니다.
@@ -453,7 +453,7 @@ hotd0g의 README에서는 비슷한 기능을 제공하는 `resolveFilePath:work
 
 해당 메서드에서는 `VCAccessSpecifier`의 `allowFileBookmarksAccess`를 통해 호출자의 권한을 확인한 후, `WFDatabase`에 저장된 Bookmark를 가져와 처리합니다. 반면 앞서 살펴본 `resolveBookmarkData:completion:`에서는 이러한 권한 검사가 누락되어 있습니다.
 
-```objective-c
+```objc
 - (void)resolveFilePath:(NSString *)path
              workflowID:(NSString *)workflowID
              completion:(void (^)(FPSandboxingURLWrapper *, NSError *))completion
@@ -501,10 +501,10 @@ hotd0g의 README에서는 비슷한 기능을 제공하는 `resolveFilePath:work
 
 ## 5. References
 
-- [https://github.com/lostfnm/hotd0g](https://github.com/lostfnm/hotd0g)
-- [NSURL | Apple Developer Documentation](https://developer.apple.com/documentation/foundation/nsurl?language=objc)
+- [hotd0g — Source code and README](https://github.com/lostfnm/hotd0g)
+- [NSURL — Apple Developer Documentation](https://developer.apple.com/documentation/foundation/nsurl?language=objc)
 - [About Files and Directories](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/Introduction/Introduction.html#//apple_ref/doc/uid/TP40010672-CH1-SW1)
-- [URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error: | Apple Developer Documentation](https://developer.apple.com/documentation/foundation/nsurl/urlbyresolvingbookmarkdata:options:relativetourl:bookmarkdataisstale:error:)
-- [startAccessingSecurityScopedResource() | Apple Developer Documentation](<https://developer.apple.com/documentation/foundation/nsurl/startaccessingsecurityscopedresource()>)
+- [URLByResolvingBookmarkData — Apple Developer Documentation](https://developer.apple.com/documentation/foundation/nsurl/urlbyresolvingbookmarkdata:options:relativetourl:bookmarkdataisstale:error:)
+- [startAccessingSecurityScopedResource() — Apple Developer Documentation](<https://developer.apple.com/documentation/foundation/nsurl/startaccessingsecurityscopedresource()>)
 
 ---
