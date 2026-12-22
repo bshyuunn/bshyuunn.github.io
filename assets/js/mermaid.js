@@ -140,13 +140,9 @@ if (blocks.length) {
         await mermaid.run({ nodes: [diagram] });
         const svg = diagram.querySelector('svg');
         if (svg) {
-          // Preserve the diagram's natural size so labels stay readable on every screen.
-          svg.style.minWidth = svg.viewBox.baseVal.width + 'px';
-          if (diagram.scrollWidth > diagram.clientWidth) {
-            diagram.tabIndex = 0;
-            diagram.setAttribute('role', 'region');
-            diagram.setAttribute('aria-label', 'Scrollable diagram');
-          }
+          // Fit the complete diagram inside the article, including on small screens.
+          svg.style.width = svg.viewBox.baseVal.width + 'px';
+          svg.style.maxWidth = '100%';
         }
       } catch (error) {
         // Preserve readable source, and keep rendering the remaining diagrams.
