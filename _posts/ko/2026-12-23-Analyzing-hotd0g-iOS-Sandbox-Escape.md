@@ -9,7 +9,7 @@ tags: [n-day-analysis, ios, sandbox-escape, hotd0g]
 short: "hotd0g Sandbox Escape"
 ---
 
-안녕하세요! 최근 iOS 보안을 공부하고 있는데요. 마침 [hotd0g](https://github.com/lostfnm/hotd0g)라는 iOS Sandbox Escape 취약점이 PoC와 함께 공개되어 분석해보았습니다. 이번 글에서는 hotd0g가 어떤 원리로 Sandbox를 탈출할 수 있는지 살펴보고 가볍게 정리해보려고 합니다.
+안녕하세요! 최근 iOS 보안을 공부하고 있는데요. 마침 [hotd0g](https://github.com/lostfnm/hotd0g)라는 iOS Sandbox Escape 취약점이 PoC와 함께 공개되어 분석해보았습니다. 이번 글에서는 분석한 과정과 알게 된 내용들을 가볍게 정리해보려고 합니다.
 
 아직 iOS를 공부하고 있는 단계라 잘못된 내용이 있을 수 있습니다! 혹시 잘못된 내용이 있으면 알려주시면 감사하겠습니다.
 
