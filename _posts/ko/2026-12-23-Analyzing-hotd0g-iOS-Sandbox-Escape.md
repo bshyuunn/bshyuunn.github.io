@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Analyzing hotd0g: iOS Sandbox Escape"
+date: 2026-12-23 00:00:00 +0900
 categories:
   - Research
 author: Songhyun Bae
