@@ -13,7 +13,7 @@ if (blocks.length) {
       startOnLoad: false,
       theme: 'dark',
       securityLevel: 'strict',
-      fontFamily: "'JetBrains Mono', 'Noto Serif KR', monospace",
+      fontFamily: getComputedStyle(document.body).fontFamily,
     });
 
     for (const code of blocks) {
