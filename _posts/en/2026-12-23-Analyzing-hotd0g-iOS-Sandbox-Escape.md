@@ -9,7 +9,7 @@ tags: [n-day-analysis, ios, sandbox-escape, hotd0g]
 short: "hotd0g Sandbox Escape"
 ---
 
-Hi! I've recently been studying iOS security, and when [hotd0g](https://github.com/lostfnm/hotd0g), an iOS sandbox escape, was published along with a PoC, I decided to analyze it. In this post, I'll walk through how hotd0g escapes the sandbox and share what I found.
+Hi! I've recently been studying iOS security, and when [hotd0g](https://github.com/lostfnm/hotd0g), an iOS sandbox escape, was published along with a PoC, I decided to analyze it. In this post, I'll briefly walk through my analysis and share what I learned along the way.
 
 I'm still learning iOS security, so I may have gotten some details wrong. If you spot anything, I'd appreciate a correction!
 
