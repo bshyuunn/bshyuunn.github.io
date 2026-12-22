@@ -38,11 +38,12 @@ Use `objc` for Objective-C code fences so GitHub Pages can apply syntax highligh
 Use one primary `categories` value per post:
 
 - `Exploit Analysis` for real-world incidents and attack paths.
+- `N-day Analysis` for analyses of publicly disclosed vulnerabilities and their published proofs of concept.
 - `CTF Writeup` for challenge solutions.
 - `Tool Development` for tools and templates built by the author.
 - `Research` for technical or vulnerability research outside a specific incident or CTF solution.
 
-Use the matching lowercase, hyphenated type as the first tag (`exploit-analysis`, `ctf-writeup`, `tool-development`, or `research`), followed by specific topics such as `evm`, `solidity`, or `proxy`. Keep `blockchain` as a topic tag when useful, not as the primary category.
+Use the matching lowercase, hyphenated type as the first tag (`exploit-analysis`, `n-day-analysis`, `ctf-writeup`, `tool-development`, or `research`), followed by specific topics such as `evm`, `solidity`, or `proxy`. Keep `blockchain` as a topic tag when useful, not as the primary category.
 
 Write each introduction in the voice and structure that fits the post. For an unfinished translation, state its draft status clearly.
 
