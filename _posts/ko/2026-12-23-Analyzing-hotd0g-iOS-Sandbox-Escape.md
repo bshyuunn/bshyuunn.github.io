@@ -25,7 +25,6 @@ hotd0g는 iOS에서 프로세스가 자신의 Sandbox 외부에 존재하는 파
 hotd0g에서는 Bookmark를 처리하는 `resolveBookmarkData:completion:` 메서드에서 이러한 문제가 발생합니다. 여기에 `LocalStorage` 또는 `PhotosFileProvider`와 같은 FileProvider의 동작 방식이 결합되면서 취약점의 영향 범위가 더욱 확대됩니다.
 
 ```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontFamily':'Arial','fontSize':'14px','lineColor':'#333333'},'flowchart':{'curve':'linear','nodeSpacing':30,'rankSpacing':65}}}%%
 flowchart LR
     subgraph APP["Sandboxed App"]
         A["Standard entitlements<br/>Limited file access"]
@@ -45,14 +44,6 @@ flowchart LR
     SIRI -->|"via fileproviderd"| PHOTO
     PHOTO -.->|"Scoped URL"| SIRI
     SIRI -.->|"Sandbox Extension"| APP
-
-    style APP fill:#ffffff,stroke:#222222,color:#111111
-    style SIRI fill:#d6e5f3,stroke:#294563,color:#111111
-    style PHOTO fill:#ffffff,stroke:#222222,color:#111111
-
-    classDef info fill:#eeeeee,stroke:none,color:#111111
-    class A,B,C info
-
 ```
 
 ## 2. Getting Started
@@ -70,7 +61,7 @@ ipsw extract --remote --files --pattern '.*siriactionsd.*' \
 
 `siriactionsd`의 핵심 동작을 디컴파일해보면 다음과 같습니다.
 
-![원문 이미지 1](/assets/img/posts/hotd0g/01.png)
+![원문 이미지 1](/assets/img/posts/hotd0g/01.webp){: width="1806" height="834" decoding="async" loading="lazy" }
 
 `VoiceShortcuts.VCDaemon.daemon`을 가져와 `start()`를 호출하고, 이후 메인 Run Loop를 실행하는 것을 확인할 수 있습니다. 즉, `siriactionsd` 실행 파일은 데몬을 시작하는 진입점 역할을 하며, 주요 기능은 `VoiceShortcuts` 프레임워크에 구현되어 있습니다.
 
@@ -85,31 +76,31 @@ ipsw extract --remote --dyld --dyld-arch arm64e \
 
 추출된 파일 중 `dyld_shared_cache_arm64e`를 IDA로 열고 VoiceShortcuts 모듈을 찾아 로드하면 됩니다.
 
-![원문 이미지 2](/assets/img/posts/hotd0g/02.png)
+![원문 이미지 2](/assets/img/posts/hotd0g/02.webp){: width="944" height="546" decoding="async" loading="lazy" }
 
 앞서 확인한 `VCDaemon.daemon`의 구현을 따라가 보면, 초기화 과정에서 `VCXPCServer`가 생성되는 것을 확인할 수 있습니다.
 
 `VCXPCServer`는 `NSXPCListener`를 통해 `com.apple.siri.VoiceShortcuts.xpc`라는 Mach Service를 열어 외부 프로세스의 XPC 연결을 수신합니다. 연결이 허용되면 `VCVoiceShortcutManagerAccessWrapper` 객체를 통해 요청을 처리합니다.
 
-![원문 이미지 3](/assets/img/posts/hotd0g/03.png)
+![원문 이미지 3](/assets/img/posts/hotd0g/03.webp){: width="1518" height="604" decoding="async" loading="lazy" }
 
-![원문 이미지 4](/assets/img/posts/hotd0g/04.png)
+![원문 이미지 4](/assets/img/posts/hotd0g/04.webp){: width="1560" height="298" decoding="async" loading="lazy" }
 
 `VoiceShortcuts` 모듈에는 취약점이 발생하는 `resolveBookmarkData:completion:` 메서드도 구현되어 있습니다.
 
-![원문 이미지 5](/assets/img/posts/hotd0g/05.png)
+![원문 이미지 5](/assets/img/posts/hotd0g/05.webp){: width="1442" height="306" decoding="async" loading="lazy" }
 
 XPC 연결이 수락되면 `resolveBookmarkData:completion:`을 포함한 XPC 인터페이스와 이를 구현하는 `VCVoiceShortcutManagerAccessWrapper` 객체가 연결에 설정됩니다.
 
 실제로 `launchd`의 `com.apple.siriactionsd.plist`를 살펴보면, `siriactionsd`가 제공하는 Mach Service의 목록을 확인할 수 있습니다.
 
-![원문 이미지 6](/assets/img/posts/hotd0g/06.png)
+![원문 이미지 6](/assets/img/posts/hotd0g/06.webp){: width="1298" height="650" decoding="async" loading="lazy" }
 
 `MachServices`에는 총 10개의 서비스가 등록되도록 설정되어 있으며, 앞서 확인한 `com.apple.siri.VoiceShortcuts.xpc`가 포함되어 있습니다.
 
 일반 앱에서 특정 Mach Service에 연결할 수 있는지는 Sandbox 정책과 데몬의 연결 수락 로직에 따라 결정됩니다. 커널캐시에서 일반 앱에 적용되는 `container` Sandbox Profile을 추출하고 `mach-lookup` 정책을 살펴보면, `com.apple.siri.VoiceShortcuts.xpc`가 허용 목록에 포함되어 있는 것을 확인할 수 있습니다.
 
-![원문 이미지 7](/assets/img/posts/hotd0g/07.png)
+![원문 이미지 7](/assets/img/posts/hotd0g/07.webp){: width="1230" height="266" decoding="async" loading="lazy" }
 
 데몬 측에서도 일반 앱의 연결을 허용하기 때문에 별도의 특수 Entitlement 없이 해당 XPC 서비스에 연결할 수 있습니다.
 
@@ -290,9 +281,9 @@ NSLog(@"before=%d, token=%lu bytes, handle=%lld, after=%d",
 
 아래는 실제 비탈옥 기기인 iPhone 15(iOS 27.2.1)에서 PoC를 실행한 모습입니다. 기존에는 Sandbox에 의해 접근이 제한되었던 경로를 Sandbox Extension을 전달받은 이후에는 열 수 있는 것을 확인할 수 있습니다.
 
-![원문 이미지 8](/assets/img/posts/hotd0g/08.png)
+![원문 이미지 8](/assets/img/posts/hotd0g/08.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
 
-![원문 이미지 9](/assets/img/posts/hotd0g/09.png)
+![원문 이미지 9](/assets/img/posts/hotd0g/09.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
 
 ### 3.2. Extending the Impact
 
@@ -441,9 +432,9 @@ NSLog(@"regular=%d (%@), photos=%d (%@, %@ B)",
 
 아래는 실제 비탈옥 기기인 iPhone 15(iOS 27.2.1)에서 PoC를 실행한 모습입니다. 일반 Bookmark로는 접근할 수 없었던 디렉터리를 FileProvider를 거친 이후에는 열 수 있는 것을 확인할 수 있습니다.
 
-![원문 이미지 10](/assets/img/posts/hotd0g/10.png)
+![원문 이미지 10](/assets/img/posts/hotd0g/10.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
 
-![원문 이미지 11](/assets/img/posts/hotd0g/11.png)
+![원문 이미지 11](/assets/img/posts/hotd0g/11.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
 
 공개된 hotd0g의 README에서는 `LocalStorage`를 통한 영향 범위 확대 사례도 소개하고 있습니다. 이번 글에서는 해당 방식의 재현은 다루지 않습니다.
 
@@ -495,7 +486,7 @@ hotd0g의 README에서는 비슷한 기능을 제공하는 `resolveFilePath:work
 
 그리고 hotd0g라는 이름은 어떻게 지어졌는지 궁금했는데, 별다른 의미는 없었던 것 같습니다. 😬
 
-![원문 이미지 12](/assets/img/posts/hotd0g/12.png)
+![원문 이미지 12](/assets/img/posts/hotd0g/12.webp){: width="1945" height="334" decoding="async" loading="lazy" }
 
 ## **5. References**
 
