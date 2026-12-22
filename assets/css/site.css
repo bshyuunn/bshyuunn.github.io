@@ -1,6 +1,7 @@
 /* bshyuunn — dark, black & white, one blue accent, no rounded corners. */
 :root {
   --page-zoom: 0.88;
+  --content-width: 860px;
   --bg: #0E1013;
   --fg: #E7E9EC;
   --soft: #B9BEC6;
@@ -79,7 +80,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 
 /* ── top bar ───────────────────────────── */
 .top {
-  max-width: 880px; margin: 0 auto;
+  max-width: calc(var(--content-width) + 120px); margin: 0 auto;
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px;
   padding: 18px 0 10px;
   font-family: var(--sans); font-size: 14px;
@@ -88,12 +89,12 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 .top nav { display: flex; gap: 32px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
 .top nav a { padding: 10px 0; color: var(--muted); }
 .top nav a[aria-current="page"] { color: var(--fg); }
-.crop { max-width: 976px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.crop { max-width: calc(var(--content-width) + 216px); margin: 0 auto; display: flex; align-items: center; gap: 12px; }
 .crop span { height: 1px; background: var(--line); flex: 1; }
 .crop span:first-child, .crop span:last-child { flex: 0 0 28px; background: var(--muted); opacity: 0.5; }
 
 /* ── page column ───────────────────────── */
-.wrap { max-width: 760px; margin: 0 auto; }
+.wrap { max-width: var(--content-width); margin: 0 auto; }
 .stack { display: flex; flex-direction: column; gap: 64px; padding: 80px 0 64px; }
 .blog { gap: 56px; padding: 88px 0 72px; }
 .post { gap: 40px; }
@@ -231,6 +232,8 @@ section h2 + .fold { border-top: 0; }
 .prose blockquote { margin-left: 0; padding: 2px 0 2px 18px; border-left: 2px solid var(--accent); color: var(--muted); }
 .prose blockquote > :last-child { margin-bottom: 0; } /* padding blocks collapse, so the bar would run a line past the text */
 .prose img { max-width: 100%; height: auto; display: block; margin: 8px auto; border: 1px solid var(--line); }
+.prose .image-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(16px, 4vw, 40px); margin: 28px 0; background: transparent; }
+.prose .image-pair img { width: 100%; margin: 0; border: 0; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; }
 .prose th, .prose td { padding: 8px 12px; border: 1px solid var(--line); text-align: left; }
 .prose th { color: var(--fg); background: var(--code-bg); }
@@ -288,7 +291,7 @@ section h2 + .fold { border-top: 0; }
 /* ── post: table of contents rail ──────── */
 html { scroll-behavior: smooth; }
 .wrap.wide { max-width: none; }
-.post-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 760px) minmax(0, 1fr); column-gap: 48px; }
+.post-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr); column-gap: 48px; }
 .post-grid > .post { min-width: 0; }
 .prose h2[id], .prose h3[id] { scroll-margin-top: 32px; }
 .toc { align-self: start; position: sticky; top: 56px; max-width: 220px; padding-bottom: 48px; }
@@ -299,6 +302,6 @@ html { scroll-behavior: smooth; }
 .toc-list a:hover { text-decoration: none; color: var(--fg); }
 .toc-list a[aria-current="location"] { color: var(--fg); border-left-color: var(--accent); }
 @media (max-width: 1240px) {
-  .post-grid { display: block; max-width: 760px; margin: 0 auto; }
+  .post-grid { display: block; max-width: var(--content-width); margin: 0 auto; }
   .post-grid > div[aria-hidden], .toc { display: none; }
 }

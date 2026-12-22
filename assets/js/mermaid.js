@@ -26,7 +26,7 @@ if (blocks.length) {
       darkMode: true,
       background: bg,
       fontFamily,
-      fontSize: '14px',
+      fontSize: '16px',
       primaryColor: node,
       primaryTextColor: fg,
       primaryBorderColor: border,
@@ -123,7 +123,10 @@ if (blocks.length) {
       fontFamily,
       themeVariables,
       flowchart: { curve: 'linear', padding: 18, nodeSpacing: 40, rankSpacing: 48 },
-      sequence: { actorMargin: 48, messageMargin: 36, noteMargin: 16 },
+      sequence: {
+        actorMargin: 48, messageMargin: 36, noteMargin: 16,
+        actorFontSize: 16, messageFontSize: 16, noteFontSize: 16,
+      },
     });
 
     for (const code of blocks) {
@@ -137,9 +140,9 @@ if (blocks.length) {
         await mermaid.run({ nodes: [diagram] });
         const svg = diagram.querySelector('svg');
         if (svg) {
-          // Wide diagrams scroll on phones instead of shrinking their labels away.
-          svg.style.minWidth = Math.min(svg.viewBox.baseVal.width, 480) + 'px';
-          if (svg.getBoundingClientRect().width > diagram.clientWidth) {
+          // Preserve the diagram's natural size so labels stay readable on every screen.
+          svg.style.minWidth = svg.viewBox.baseVal.width + 'px';
+          if (diagram.scrollWidth > diagram.clientWidth) {
             diagram.tabIndex = 0;
             diagram.setAttribute('role', 'region');
             diagram.setAttribute('aria-label', 'Scrollable diagram');

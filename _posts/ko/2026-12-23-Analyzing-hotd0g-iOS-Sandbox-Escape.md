@@ -47,6 +47,8 @@ flowchart LR
     SIRI -.->|"Sandbox Extension"| APP
 ```
 
+<br>
+
 ## 2. Getting Started
 
 취약점이 존재하는 `siriactionsd` 바이너리는 IPSW에서 추출하여 분석할 수 있습니다. 이번 분석에서는 iPhone 11(iPhone12,1)의 iOS 27.3(24C69) 펌웨어를 사용했습니다.
@@ -105,7 +107,9 @@ XPC 연결이 수락되면 `resolveBookmarkData:completion:`을 포함한 XPC �
 
 데몬 측에서도 일반 앱의 연결을 허용하기 때문에 별도의 특수 Entitlement 없이 해당 XPC 서비스에 연결할 수 있습니다.
 
-## **3. Vulnerability Analysis**
+<br>
+
+## 3. Vulnerability Analysis
 
 ### 3.1. Sandbox Escape
 
@@ -282,9 +286,10 @@ NSLog(@"before=%d, token=%lu bytes, handle=%lld, after=%d",
 
 아래는 실제 비탈옥 기기인 iPhone 15(iOS 27.2.1)에서 PoC를 실행한 모습입니다. 기존에는 Sandbox에 의해 접근이 제한되었던 경로를 Sandbox Extension을 전달받은 이후에는 열 수 있는 것을 확인할 수 있습니다.
 
-![원문 이미지 8](/assets/img/posts/hotd0g/08.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
-
-![원문 이미지 9](/assets/img/posts/hotd0g/09.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
+<figure class="image-pair" aria-label="일반 Bookmark PoC 실행 결과 비교">
+  <img src="{{ '/assets/img/posts/hotd0g/08.webp' | relative_url }}" alt="일반 Bookmark PoC 실행 후 파일 접근에 성공한 화면" width="1179" height="2556" decoding="async" loading="lazy">
+  <img src="{{ '/assets/img/posts/hotd0g/09.webp' | relative_url }}" alt="일반 Bookmark PoC 실행 전 파일 접근이 차단된 화면" width="1179" height="2556" decoding="async" loading="lazy">
+</figure>
 
 ### 3.2. Extending the Impact
 
@@ -433,13 +438,16 @@ NSLog(@"regular=%d (%@), photos=%d (%@, %@ B)",
 
 아래는 실제 비탈옥 기기인 iPhone 15(iOS 27.2.1)에서 PoC를 실행한 모습입니다. 일반 Bookmark로는 접근할 수 없었던 디렉터리를 FileProvider를 거친 이후에는 열 수 있는 것을 확인할 수 있습니다.
 
-![원문 이미지 10](/assets/img/posts/hotd0g/10.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
-
-![원문 이미지 11](/assets/img/posts/hotd0g/11.webp){: width="1179" height="2556" decoding="async" loading="lazy" }
+<figure class="image-pair" aria-label="PhotosFileProvider PoC 실행 결과 비교">
+  <img src="{{ '/assets/img/posts/hotd0g/11.webp' | relative_url }}" alt="PhotosFileProvider PoC 실행 후 파일 접근에 성공한 화면" width="1179" height="2556" decoding="async" loading="lazy">
+  <img src="{{ '/assets/img/posts/hotd0g/10.webp' | relative_url }}" alt="PhotosFileProvider PoC 실행 전 파일 접근이 차단된 화면" width="1179" height="2556" decoding="async" loading="lazy">
+</figure>
 
 공개된 hotd0g의 README에서는 `LocalStorage`를 통한 영향 범위 확대 사례도 소개하고 있습니다. 이번 글에서는 해당 방식의 재현은 다루지 않습니다.
 
-## **4. Conclusion**
+<br>
+
+## 4. Conclusion
 
 hotd0g의 README에서는 비슷한 기능을 제공하는 `resolveFilePath:workflowID:completion:` 메서드도 함께 소개하고 있습니다.
 
@@ -489,7 +497,9 @@ hotd0g의 README에서는 비슷한 기능을 제공하는 `resolveFilePath:work
 
 ![원문 이미지 12](/assets/img/posts/hotd0g/12.webp){: width="1945" height="334" decoding="async" loading="lazy" }
 
-## **5. References**
+<br>
+
+## 5. References
 
 - [https://github.com/lostfnm/hotd0g](https://github.com/lostfnm/hotd0g)
 - [NSURL | Apple Developer Documentation](https://developer.apple.com/documentation/foundation/nsurl?language=objc)
