@@ -393,7 +393,7 @@ This is where `com.apple.fileprovider.fetch-url` comes into play. In the call pa
 
 Ultimately, the difference between the original caller's permissions and those of the process handling the request expands the impact of the vulnerability.
 
-To test this, I wrote a small PoC comparing file access through `PhotosFileProvider` with access through an ordinary bookmark. Here is the core code.
+To test this, I wrote a small PoC comparing file access through `PhotosFileProvider` with access through an ordinary bookmark. The key part of the code is as follows.
 
 ```objc
 NSString *path = @"/private/var/mobile/Media";
