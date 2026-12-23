@@ -27,24 +27,17 @@ hotd0g로 공개된 취약점은 `siriactionsd`의 Bookmark 처리 메서드인 
 
 ```mermaid
 flowchart LR
-    subgraph APP["Sandboxed App"]
-        A["Standard entitlements<br/>Limited file access"]
-    end
+    APP["Sandboxed App<br/>Limited file access"]
+    SIRI["siriactionsd<br/>File Provider entitlement<br/>Issues sandbox extensions"]
+    PHOTO["PhotosFileProvider<br/>/Media/ (R/W)<br/>/Containers/ (R/W)"]
 
-    subgraph SIRI["siriactionsd"]
-        B["Entitlement<br/>com.apple.fileprovider.fetch-url<br/><br/>Sandbox Extension issuance"]
-    end
-
-    subgraph PHOTO["PhotosFileProvider"]
-        C["File access exceptions<br/>/Media/ (R/W)<br/>/Containers/ (R/W)"]
-    end
-
-    A ~~~ B ~~~ C
-
-    APP -->|"XPC<br/>resolveBookmarkData:completion:"| SIRI
-    SIRI -->|"via fileproviderd"| PHOTO
+    APP -->|"XPC request"| SIRI
+    SIRI -->|"fileproviderd"| PHOTO
     PHOTO -.->|"Security-Scoped URL"| SIRI
-    SIRI -.->|"Sandbox Extension"| APP
+    SIRI -.->|"Sandbox extension"| APP
+
+    classDef focus fill:#1D2A3C,stroke:#5B9BFF,color:#E7E9EC
+    class SIRI focus
 ```
 
 <br>

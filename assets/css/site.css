@@ -262,7 +262,8 @@ section h2 + .fold { border-top: 0; }
   --pele-font-mono: var(--mono);
   --pele-radius: 2px;
   zoom: calc(1 / var(--page-zoom));
-  margin: 28px 0;
+  max-width: 560px;
+  margin: 28px auto;
   padding: 28px 24px;
   background: var(--code-bg);
   border: 1px solid var(--line);
