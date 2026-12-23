@@ -235,7 +235,7 @@ iOS에서는 Sandbox에 의해 접근이 제한된 리소스에 대해서도 San
 )
 ```
 
-이를 확인하기 위해 일반 앱에서 `/Library/Caches/com.apple.Pasteboard/` 경로의 북마크를 siriactionsd에 전달하고, 반환된 토큰을 소비하기 전후의 접근 결과를 비교하는 간단한 PoC를 작성했습니다. 코드의 핵심 부분은 다음과 같다.
+이를 확인하기 위해 일반 앱에서 `/Library/Caches/com.apple.Pasteboard/` 경로의 북마크를 siriactionsd에 전달하고, 반환된 토큰을 소비하기 전후의 접근 결과를 비교하는 간단한 PoC를 작성했습니다. 코드의 핵심 부분은 다음과 같습니다.
 
 ```objc
 NSString *path = @"/private/var/mobile/Library/Caches/com.apple.Pasteboard";
