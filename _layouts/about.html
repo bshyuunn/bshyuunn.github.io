@@ -89,7 +89,7 @@ layout: base
   {%- assign tc = tc | plus: k.crit -%}{%- assign th = th | plus: k.high -%}{%- assign tm = tm | plus: k.med -%}{%- assign tl = tl | plus: k.low -%}
 {%- endfor %}
 <section>
-  <h2><span class="sec">§5</span>Audit Contests<span class="total">{{ tc }}C · {{ th }}H · {{ tm }}M · {{ tl }}L</span></h2>
+  <h2><span class="sec">§5</span>Web3 Audit Contest<span class="total">{{ tc }}C · {{ th }}H · {{ tm }}M · {{ tl }}L</span></h2>
   <div class="table-scroll">
   {%- for k in cv.contests %}{% if k.show %}
   {%- if k.rank == 1 -%}{%- assign rcls = "first" -%}{%- elsif k.rank > 0 -%}{%- assign rcls = "" -%}{%- else -%}{%- assign rcls = "final" -%}{%- endif %}
