@@ -304,9 +304,9 @@ First, `siriactionsd` has an unusual entitlement named `com.apple.fileprovider.f
 
 File Provider lets other apps use files and directories managed by a file provider. It is part of what enables access to iCloud Drive and other storage providers through the iOS Files app.
 
-Ordinary apps can also access File Provider items through public APIs such as the document picker. The `com.apple.fileprovider.fetch-url` entitlement is not required for all File Provider use. In this analysis, I found that it affects how File Provider identifiers are validated.
+Ordinary apps can also access files managed by a File Provider through public APIs such as the document picker. The `com.apple.fileprovider.fetch-url` entitlement is therefore not always required to use File Provider. In this analysis, I found that it plays a role in validating the blob contained in a File Provider identifier. I'll explain this in more detail below.
 
-As well as describing ordinary files, a bookmark can contain information about an item managed by a File Provider. Resolving such a bookmark involves the provider in obtaining the item's actual URL.
+Also, the bookmarks discussed earlier can contain information about File Provider items as well as ordinary files. When such a bookmark is resolved, the File Provider participates in obtaining the item's actual URL.
 
 File Provider extensions run as separate processes, each with its own sandbox profile and entitlements.
 
