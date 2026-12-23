@@ -23,7 +23,7 @@ hotd0g는 iOS에서 프로세스가 자신의 Sandbox 외부에 존재하는 파
 
 따라서 `siriactionsd`가 XPC 요청을 처리하는 과정에서 적절한 권한 검증을 수행하지 않는다면, 저권한 프로세스가 `siriactionsd`를 통해 자신의 권한 범위를 벗어나는 작업을 수행할 수 있게 됩니다.
 
-hotd0g에서는 Bookmark를 처리하는 `resolveBookmarkData:completion:` 메서드에서 이러한 문제가 발생합니다. 여기에 `LocalStorage` 또는 `PhotosFileProvider`와 같은 FileProvider의 동작 방식이 결합되면서 취약점의 영향 범위가 더욱 확대됩니다.
+hotd0g로 공개된 취약점은 `siriactionsd`의 Bookmark 처리 메서드인 `resolveBookmarkData:completion:`에서 발생합니다. 여기에 `LocalStorage` 또는 `PhotosFileProvider`와 같은 FileProvider의 동작 방식이 결합되면서 취약점의 영향 범위가 더욱 확대됩니다.
 
 ```mermaid
 flowchart LR
