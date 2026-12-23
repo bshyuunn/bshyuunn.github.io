@@ -293,7 +293,7 @@ Here is the PoC running on a non-jailbroken iPhone 15 with iOS 27.2.1. The app c
 
 ### 3.2. Extending the Impact
 
-The approach above is limited by what `siriactionsd` itself can access. hotd0g uses a File Provider to extend that range.
+The approach above is limited by what `siriactionsd` itself can access. The use of a File Provider in this vulnerability extends that range.
 
 First, `siriactionsd` has an unusual entitlement named `com.apple.fileprovider.fetch-url`.
 
