@@ -23,7 +23,7 @@ hotd0g is a sandbox escape in `siriactionsd` that lets an iOS process access fil
 
 If the daemon fails to check a caller's permissions when handling an XPC request, a less privileged process can use `siriactionsd` to perform operations beyond its own permissions.
 
-In hotd0g, that happens in `resolveBookmarkData:completion:`, a method that processes bookmarks. The behavior of File Providers such as `LocalStorage` and `PhotosFileProvider` extends the impact further.
+The vulnerability disclosed as hotd0g occurs in `resolveBookmarkData:completion:`, a bookmark-processing method in `siriactionsd`. The behavior of File Providers such as `LocalStorage` and `PhotosFileProvider` extends the impact further.
 
 ```mermaid
 flowchart LR
