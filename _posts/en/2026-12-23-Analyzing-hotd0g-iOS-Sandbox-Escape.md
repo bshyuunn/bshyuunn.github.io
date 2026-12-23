@@ -235,7 +235,7 @@ Looking at `siriactionsd`'s sandbox profile and entitlements confirms that it ca
 )
 ```
 
-To test this, I wrote a small PoC that passes a bookmark for `/Library/Caches/com.apple.Pasteboard/` from an ordinary app to `siriactionsd` and compares file access before and after consuming the returned token. Here is the core code.
+To test this, I wrote a small PoC that passes a bookmark for `/Library/Caches/com.apple.Pasteboard/` from an ordinary app to `siriactionsd` and compares file access before and after consuming the returned token. The key part of the code is as follows.
 
 ```objc
 NSString *path = @"/private/var/mobile/Library/Caches/com.apple.Pasteboard";
