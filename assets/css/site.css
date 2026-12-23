@@ -111,6 +111,8 @@ a:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outlin
 .name p { margin: 0; }
 .intro { margin: 0; color: var(--soft); }
 .intro .hi { color: var(--fg); font-weight: 600; }
+.intro a.hi { text-decoration: underline; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.intro a.hi:hover { text-decoration-color: var(--fg); }
 .links { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .links a { padding: 8px 0; }
 .hero .hatch { margin-top: 20px; }
