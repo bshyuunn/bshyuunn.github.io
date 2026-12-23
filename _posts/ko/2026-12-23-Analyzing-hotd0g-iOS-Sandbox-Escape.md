@@ -161,7 +161,7 @@ XPC 연결이 수락되면 `resolveBookmarkData:completion:`을 포함한 XPC �
 
 문제는 이러한 과정에서 호출자가 해당 기능을 사용할 권한이 있는지 별도로 검증하지 않는다는 점입니다.
 
-Bookmark 데이터는 `URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:`를 통해 URL로 복원합니다. 여기서 Security Scope가 포함되지 않은 일반 Bookmark도 URL로 복원될 수 있습니다.
+Bookmark 데이터는 `URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:`를 통해 URL로 복원됩니다. 여기서 Security Scope가 포함되지 않은 일반 Bookmark도 URL로 복원될 수 있습니다.
 
 URL 복원에 성공하는 것과 실제 파일 접근 권한을 획득하는 것은 별개입니다. 
 
