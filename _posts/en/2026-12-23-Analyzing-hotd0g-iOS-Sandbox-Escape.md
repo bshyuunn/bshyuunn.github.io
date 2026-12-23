@@ -161,7 +161,7 @@ The overall flow is straightforward. It resolves the supplied bookmark data to a
 
 The problem is that it never separately checks whether the caller is authorized to use this functionality.
 
-The bookmark data is resolved with `URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:`. An ordinary bookmark without a security scope can also resolve to a URL here.
+The bookmark data is resolved to a URL using `URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:`. An ordinary bookmark without a security scope can also resolve to a URL here.
 
 Successfully resolving a URL and actually obtaining permission to access the file are separate things.
 
