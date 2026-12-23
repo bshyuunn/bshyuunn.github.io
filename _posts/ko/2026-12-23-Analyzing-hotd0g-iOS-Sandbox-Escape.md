@@ -105,7 +105,7 @@ XPC 연결이 수락되면 `resolveBookmarkData:completion:`을 포함한 XPC �
 
 ![원문 이미지 7](/assets/img/posts/hotd0g/07.webp){: width="1230" height="266" decoding="async" loading="lazy" }
 
-데몬 측에서도 일반 앱의 연결을 허용하기 때문에 별도의 특수 Entitlement 없이 해당 XPC 서비스에 연결할 수 있습니다.
+즉, 일반 앱은 샌드박스 정책상 이 Mach Service를 조회할 수 있고, 데몬도 연결을 허용하므로 별도의 특수 Entitlement 없이 해당 XPC 서비스에 연결할 수 있습니다.
 
 <br>
 
