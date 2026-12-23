@@ -27,17 +27,24 @@ The vulnerability disclosed as hotd0g occurs in `resolveBookmarkData:completion:
 
 ```mermaid
 flowchart LR
-    APP["Sandboxed App<br/>Limited file access"]
-    SIRI["siriactionsd<br/>File Provider entitlement<br/>Issues sandbox extensions"]
-    PHOTO["PhotosFileProvider<br/>/Media/ (R/W)<br/>/Containers/ (R/W)"]
+    subgraph APP["Sandboxed App"]
+        A["Standard entitlements<br/>Limited file access"]
+    end
 
-    APP -->|"XPC request"| SIRI
-    SIRI -->|"fileproviderd"| PHOTO
+    subgraph SIRI["siriactionsd"]
+        B["Entitlement<br/>com.apple.fileprovider.fetch-url<br/><br/>Sandbox Extension issuance"]
+    end
+
+    subgraph PHOTO["PhotosFileProvider"]
+        C["File access exceptions<br/>/Media/ (R/W)<br/>/Containers/ (R/W)"]
+    end
+
+    A ~~~ B ~~~ C
+
+    APP -->|"XPC<br/>resolveBookmarkData:completion:"| SIRI
+    SIRI -->|"via fileproviderd"| PHOTO
     PHOTO -.->|"Security-Scoped URL"| SIRI
-    SIRI -.->|"Sandbox extension"| APP
-
-    classDef focus fill:#1D2A3C,stroke:#5B9BFF,color:#E7E9EC
-    class SIRI focus
+    SIRI -.->|"Sandbox Extension"| APP
 ```
 
 <br>

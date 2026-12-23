@@ -18,7 +18,7 @@ if (blocks.length) {
       original.replaceWith(diagram);
       try {
         const rendered = mount(diagram, code.textContent, {
-          directionBreakpoint: 1000,
+          directionBreakpoint: 640,
         });
         if (rendered.error) {
           rendered.destroy();
