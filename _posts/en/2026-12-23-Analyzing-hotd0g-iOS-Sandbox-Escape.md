@@ -43,7 +43,7 @@ flowchart LR
 
     APP -->|"XPC<br/>resolveBookmarkData:completion:"| SIRI
     SIRI -->|"via fileproviderd"| PHOTO
-    PHOTO -.->|"Scoped URL"| SIRI
+    PHOTO -.->|"Security-Scoped URL"| SIRI
     SIRI -.->|"Sandbox Extension"| APP
 ```
 
