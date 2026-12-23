@@ -105,7 +105,7 @@ Whether an ordinary app can connect to a particular Mach service depends on its 
 
 ![Analysis screenshot 7](/assets/img/posts/hotd0g/07.webp){: width="1230" height="266" decoding="async" loading="lazy" }
 
-The daemon also accepts connections from ordinary apps, so they can connect to this XPC service without a special entitlement.
+In short, an ordinary app can look up this Mach service under its sandbox policy, and the daemon accepts its connection, so the app can connect to the XPC service without a special entitlement.
 
 <br>
 
