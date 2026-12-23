@@ -338,7 +338,7 @@ The receiving side calls `assembleURL:sandbox:physicalURL:physicalSandbox:` whil
     if (physicalURL && physicalSandbox)
         __CFURLAttachSecurityScopeToFileURL(physicalURL, physicalSandbox);
 
-    // Other processing, including attaching physicalURL, omitted
+    // …
     return url;
 }
 ```
