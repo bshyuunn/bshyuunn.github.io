@@ -359,7 +359,7 @@ BOOL didStart = [url startAccessingSecurityScopedResource];
 
 추가로 FileProvider 관련 Bookmark를 분석하면서 흥미로웠던 부분은 Blob에 대한 검증 과정입니다.
 
-분석한 FileProvider 식별자의 Blob에는 HMAC-SHA256 기반 인증 정보가 포함되어 있습니다. HMAC은 비밀키를 사용하여 메시지의 무결성과 출처를 인증하는 방식입니다.
+FileProvider 식별자의 Blob에는 HMAC-SHA256 기반 인증 정보가 포함되어 있습니다. HMAC은 비밀키를 사용하여 메시지의 무결성과 출처를 인증하는 방식입니다.
 
 ```txt
 fp:/<blob>/<provider>/<domain>/<item>
