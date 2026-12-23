@@ -304,9 +304,9 @@ NSLog(@"before=%d, token=%lu bytes, handle=%lld, after=%d",
 
 FileProvider는 파일 제공자가 관리하는 파일이나 디렉터리를 다른 앱에서도 사용할 수 있도록 중개하는 시스템입니다. 우리가 iOS의 파일 앱에서 iCloud Drive나 다양한 외부 저장소에 접근할 수 있는 것도 FileProvider와 관련이 있습니다.
 
-일반 앱도 Document Picker 등의 공개 API를 통해 FileProvider가 관리하는 파일에 접근할 수 있습니다. `com.apple.fileprovider.fetch-url`은 FileProvider를 이용하기 위한 필수 Entitlement는 아니며, 이번 분석에서는 FileProvider 식별자의 검증 방식에 관여하는 것을 확인했습니다.
+일반 앱도 Document Picker 등의 공개 API를 통해 FileProvider가 관리하는 파일에 접근할 수 있습니다. 따라서 FileProvider를 이용할 때 항상 `com.apple.fileprovider.fetch-url` Entitlement가 필요한 것은 아닙니다. 이번 분석에서는 이 Entitlement가 FileProvider 식별자에 포함된 Blob의 검증에 관여한다는 점을 확인했습니다. 자세한 내용은 뒤에서 살펴보겠습니다.
 
-앞에서 살펴본 Bookmark는 일반적인 파일에 대한 정보뿐만 아니라 FileProvider가 관리하는 항목에 대한 정보도 포함할 수 있습니다. 이러한 Bookmark를 복원할 때는 해당 항목의 실제 URL을 얻기 위해 FileProvider가 관여하게 됩니다.
+또한 앞에서 살펴본 Bookmark에는 일반 파일의 정보뿐 아니라 FileProvider가 관리하는 항목의 정보도 담길 수 있습니다. 이러한 Bookmark를 복원할 때는 해당 항목의 실제 URL을 얻는 과정에 FileProvider가 관여합니다.
 
 FileProvider 확장 프로그램은 독립적인 프로세스로 실행되며, 각각의 Sandbox Profile과 Entitlement를 가지고 있습니다.
 
