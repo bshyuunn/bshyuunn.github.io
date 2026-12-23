@@ -248,9 +248,27 @@ section h2 + .fold { border-top: 0; }
 .prose pre code { font-size: inherit; background: none; padding: 0; }
 .prose .highlighter-rouge pre, .prose .highlight { margin: 0; }
 .prose .highlighter-rouge .highlight { background: none; }
-/* Mermaid measures HTML labels in screen pixels; cancel page zoom to avoid clipping. */
-.prose .mermaid { zoom: calc(1 / var(--page-zoom)); margin: 28px 0; padding: 28px 24px; overflow-x: auto; text-align: center; line-height: 1.5; background: var(--code-bg); border: 1px solid var(--line); border-top: 2px solid var(--diagram-border); }
-.prose .mermaid svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+/* Keep Pele's measured labels at their intended size despite the page zoom. */
+.prose .mermaid {
+  --pele-bg: var(--code-bg);
+  --pele-fg: var(--fg);
+  --pele-muted: var(--muted);
+  --pele-line: var(--soft);
+  --pele-surface: var(--diagram-node);
+  --pele-surface-alt: #19202A;
+  --pele-border: var(--diagram-border);
+  --pele-accent: var(--accent);
+  --pele-font: var(--sans);
+  --pele-font-mono: var(--mono);
+  --pele-radius: 2px;
+  zoom: calc(1 / var(--page-zoom));
+  margin: 28px 0;
+  padding: 28px 24px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--diagram-border);
+}
+.prose .mermaid svg.pele { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 .prose .mermaid p { margin: 0; }
 
 /* Syntax: cool blues, with soft teal, sage, and lavender for distinct token roles. */

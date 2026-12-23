@@ -27,7 +27,7 @@ flowchart LR
 ````
 
 Diagrams render automatically with the site's fonts, charcoal backgrounds,
-blue accents, and muted connectors. Mermaid 11.12.2 loads
+blue accents, and muted connectors. Pele 1.13.0 loads
 from jsDelivr only when a post contains a Mermaid block. If loading or rendering
 fails, the original code remains visible.
 
