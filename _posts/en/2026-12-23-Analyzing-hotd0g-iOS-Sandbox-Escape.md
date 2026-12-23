@@ -359,7 +359,7 @@ Unlike the ordinary bookmark above, this URL has a security scope supplied by th
 
 Another interesting detail I found while analyzing File Provider bookmarks was how the blob is validated.
 
-The blob in the File Provider identifier I analyzed contains HMAC-SHA256 authentication data. An HMAC uses a secret key to authenticate the integrity and origin of a message.
+The File Provider identifier's blob contains HMAC-SHA256 authentication data. An HMAC uses a secret key to authenticate the integrity and origin of a message.
 
 ```txt
 fp:/<blob>/<provider>/<domain>/<item>
