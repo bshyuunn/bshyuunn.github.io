@@ -338,7 +338,7 @@ FileProvider 확장 프로그램은 독립적인 프로세스로 실행되며, �
     if (physicalURL && physicalSandbox)
         __CFURLAttachSecurityScopeToFileURL(physicalURL, physicalSandbox);
 
-    // physicalURL 연결 등 나머지 처리 생략
+    // …
     return url;
 }
 ```
