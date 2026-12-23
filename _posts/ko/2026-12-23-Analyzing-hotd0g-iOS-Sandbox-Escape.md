@@ -293,7 +293,7 @@ NSLog(@"before=%d, token=%lu bytes, handle=%lld, after=%d",
 
 ### 3.2. Extending the Impact
 
-앞서 살펴본 방식은 `siriactionsd`의 권한에 따라 접근할 수 있는 범위가 제한됩니다. 하지만 hotd0g에서는 FileProvider를 이용하여 이러한 범위를 더욱 확장합니다.
+앞서 살펴본 방식은 `siriactionsd`의 권한에 따라 접근할 수 있는 범위가 제한됩니다. 하지만 이 취약점에서는 FileProvider를 이용해 접근 범위가 더욱 확대됩니다.
 
 먼저 `siriactionsd`에는 `com.apple.fileprovider.fetch-url`라는 특이한 Entitlement가 하나 있습니다.
 
